@@ -352,7 +352,7 @@ function gearLines() {
 }
 
 function drawPanel() {
-  const x = PANEL_X, y = 76, w = PANEL_W, h = 560;
+  const x = PANEL_X, y = 76, w = PANEL_W, h = 600;
   ctx.strokeStyle = PALETTE.line;
   ctx.lineWidth = 1;
   ctx.strokeRect(x, y, w, h);
@@ -370,6 +370,7 @@ function drawPanel() {
   line('SEED', `#${SEED}`);
   line('REGION', `${state.region + 1}/9 · ${region().name}`);
   line('QUEST', world.questText, PALETTE.quest);
+  line('THE PASS', world.stage === 'return' ? 'carry it back down — the way changed' : `climb on to region ${world.questRegion + 1}/9`, PALETTE.power);
   cy += 4;
   ctx.strokeStyle = PALETTE.line;
   ctx.beginPath(); ctx.moveTo(x + 18, cy); ctx.lineTo(x + w - 18, cy); ctx.stroke();
